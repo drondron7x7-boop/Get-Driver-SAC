@@ -604,16 +604,6 @@ document.addEventListener("DOMContentLoaded", () => {
     image.addEventListener("error", () => {
       pose.classList.remove("has-image");
 
-      const notice =
-        guide.querySelector(
-          ".mascot-placeholder small"
-        );
-
-      if (notice) {
-        notice.textContent =
-          "No se encontró el GIF";
-      }
-
       console.error(
         "Falta el GIF:",
         scene.dataset.gif
@@ -1279,7 +1269,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (label) {
         label.textContent = file
           ? "✓ Foto adjuntada"
-          : "Seleccionar foto +";
+          : "Sin foto seleccionada";
       }
     }
   }
@@ -1339,6 +1329,25 @@ document.addEventListener("DOMContentLoaded", () => {
         updateUpload(input);
       }
     );
+
+    if (photoIds.includes(input.id)) {
+      input.closest(".attach-photo")
+        ?.querySelectorAll("[data-photo-action]")
+        .forEach(button => {
+          button.addEventListener("click", () => {
+            if (button.dataset.photoAction === "camera") {
+              input.setAttribute(
+                "capture",
+                button.dataset.capture || "environment"
+              );
+            } else {
+              input.removeAttribute("capture");
+            }
+
+            input.click();
+          });
+        });
+    }
   });
 
   document.getElementById(

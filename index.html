@@ -8,8 +8,8 @@
   <meta name="description" content="Afiliación de conductores Get Driver">
   <title>Get Driver | Afiliación de conductores</title>
   <link rel="preload" href="assets/audios/alex-bienvenida.mp3" as="audio" type="audio/mpeg">
-  <link rel="stylesheet" href="styles.css?v=gd-afiliacion-v26">
-  <script src="script.js?v=gd-afiliacion-v26" defer></script>
+  <link rel="stylesheet" href="styles.css?v=gd-afiliacion-v27">
+  <script src="script.js?v=gd-afiliacion-v27" defer></script>
 </head>
 <body>
   <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -62,10 +62,6 @@
             <img class="mascot-image"
                  alt="Alex, mascota de Get Driver"
                  decoding="async">
-            <div class="mascot-placeholder" aria-hidden="true">
-              <span class="placeholder-head">● ●<b>⌣</b></span>
-              <small>ALEX</small>
-            </div>
             <div class="character-shadow"></div>
           </div>
         </div>
@@ -694,15 +690,17 @@
             </h2>
 
             <p class="lead" data-reveal data-motion="fade">
-              Haz clic en las fotos de ejemplo para adjuntar las tuyas.
+              Toma una foto ahora o elige una imagen de tus archivos.
             </p>
 
             <div class="photo-grid">
-              <label class="photo-card attach-photo"
+              <div class="photo-card attach-photo"
                      data-reveal data-motion="photo">
                 <input id="photoFront"
                        class="file-upload"
                        type="file"
+                       tabindex="-1"
+                       aria-hidden="true"
                        accept="image/*">
 
                 <span class="photo-art">
@@ -721,14 +719,27 @@
                 </span>
 
                 <strong>Frontal</strong>
-                <small class="photo-text">Seleccionar foto +</small>
-              </label>
+                <small class="photo-text">Sin foto seleccionada</small>
+                <div class="photo-actions">
+                  <button class="photo-action-button"
+                          type="button"
+                          data-photo-action="camera"
+                          data-capture="environment"
+                          aria-label="Tomar foto frontal">Tomar foto</button>
+                  <button class="photo-action-button photo-action-file"
+                          type="button"
+                          data-photo-action="file"
+                          aria-label="Elegir archivo para la foto frontal">Elegir archivo</button>
+                </div>
+              </div>
 
-              <label class="photo-card attach-photo"
+              <div class="photo-card attach-photo"
                      data-reveal data-motion="photo">
                 <input id="photoBack"
                        class="file-upload"
                        type="file"
+                       tabindex="-1"
+                       aria-hidden="true"
                        accept="image/*">
 
                 <span class="photo-art">
@@ -747,14 +758,27 @@
                 </span>
 
                 <strong>Trasera</strong>
-                <small class="photo-text">Seleccionar foto +</small>
-              </label>
+                <small class="photo-text">Sin foto seleccionada</small>
+                <div class="photo-actions">
+                  <button class="photo-action-button"
+                          type="button"
+                          data-photo-action="camera"
+                          data-capture="environment"
+                          aria-label="Tomar foto trasera">Tomar foto</button>
+                  <button class="photo-action-button photo-action-file"
+                          type="button"
+                          data-photo-action="file"
+                          aria-label="Elegir archivo para la foto trasera">Elegir archivo</button>
+                </div>
+              </div>
 
-              <label class="photo-card attach-photo"
+              <div class="photo-card attach-photo"
                      data-reveal data-motion="photo">
                 <input id="photoLeft"
                        class="file-upload"
                        type="file"
+                       tabindex="-1"
+                       aria-hidden="true"
                        accept="image/*">
 
                 <span class="photo-art">
@@ -773,14 +797,27 @@
                 </span>
 
                 <strong>Lateral izquierdo</strong>
-                <small class="photo-text">Seleccionar foto +</small>
-              </label>
+                <small class="photo-text">Sin foto seleccionada</small>
+                <div class="photo-actions">
+                  <button class="photo-action-button"
+                          type="button"
+                          data-photo-action="camera"
+                          data-capture="environment"
+                          aria-label="Tomar foto del lado izquierdo">Tomar foto</button>
+                  <button class="photo-action-button photo-action-file"
+                          type="button"
+                          data-photo-action="file"
+                          aria-label="Elegir archivo para el lado izquierdo">Elegir archivo</button>
+                </div>
+              </div>
 
-              <label class="photo-card attach-photo"
+              <div class="photo-card attach-photo"
                      data-reveal data-motion="photo">
                 <input id="photoRight"
                        class="file-upload"
                        type="file"
+                       tabindex="-1"
+                       aria-hidden="true"
                        accept="image/*">
 
                 <span class="photo-art">
@@ -799,8 +836,19 @@
                 </span>
 
                 <strong>Lateral derecho</strong>
-                <small class="photo-text">Seleccionar foto +</small>
-              </label>
+                <small class="photo-text">Sin foto seleccionada</small>
+                <div class="photo-actions">
+                  <button class="photo-action-button"
+                          type="button"
+                          data-photo-action="camera"
+                          data-capture="environment"
+                          aria-label="Tomar foto del lado derecho">Tomar foto</button>
+                  <button class="photo-action-button photo-action-file"
+                          type="button"
+                          data-photo-action="file"
+                          aria-label="Elegir archivo para el lado derecho">Elegir archivo</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -825,15 +873,17 @@
             </h2>
 
             <p class="lead" data-reveal data-motion="fade">
-              Adjunta dos fotos interiores y tu selfie.
+              Toma cada foto ahora o elige una imagen de tus archivos.
             </p>
 
             <div class="interior-grid">
-              <label class="interior-card attach-photo"
+              <div class="interior-card attach-photo"
                      data-reveal data-motion="photo">
                 <input id="photoInsideFront"
                        class="file-upload"
                        type="file"
+                       tabindex="-1"
+                       aria-hidden="true"
                        accept="image/*">
 
                 <span class="interior-art">
@@ -852,14 +902,27 @@
                 </span>
 
                 <strong>Interior delantero</strong>
-                <small class="photo-text">Seleccionar foto +</small>
-              </label>
+                <small class="photo-text">Sin foto seleccionada</small>
+                <div class="photo-actions">
+                  <button class="photo-action-button"
+                          type="button"
+                          data-photo-action="camera"
+                          data-capture="environment"
+                          aria-label="Tomar foto del interior delantero">Tomar foto</button>
+                  <button class="photo-action-button photo-action-file"
+                          type="button"
+                          data-photo-action="file"
+                          aria-label="Elegir archivo del interior delantero">Elegir archivo</button>
+                </div>
+              </div>
 
-              <label class="interior-card attach-photo"
+              <div class="interior-card attach-photo"
                      data-reveal data-motion="photo">
                 <input id="photoInsideBack"
                        class="file-upload"
                        type="file"
+                       tabindex="-1"
+                       aria-hidden="true"
                        accept="image/*">
 
                 <span class="interior-art">
@@ -878,14 +941,27 @@
                 </span>
 
                 <strong>Interior trasero</strong>
-                <small class="photo-text">Seleccionar foto +</small>
-              </label>
+                <small class="photo-text">Sin foto seleccionada</small>
+                <div class="photo-actions">
+                  <button class="photo-action-button"
+                          type="button"
+                          data-photo-action="camera"
+                          data-capture="environment"
+                          aria-label="Tomar foto del interior trasero">Tomar foto</button>
+                  <button class="photo-action-button photo-action-file"
+                          type="button"
+                          data-photo-action="file"
+                          aria-label="Elegir archivo del interior trasero">Elegir archivo</button>
+                </div>
+              </div>
 
-              <label class="interior-card attach-photo"
+              <div class="interior-card attach-photo"
                      data-reveal data-motion="zoom">
                 <input id="photoSelfie"
                        class="file-upload"
                        type="file"
+                       tabindex="-1"
+                       aria-hidden="true"
                        accept="image/*">
 
                 <span class="interior-art selfie-art">
@@ -904,8 +980,19 @@
                 </span>
 
                 <strong>Tu selfie</strong>
-                <small class="photo-text">Seleccionar foto +</small>
-              </label>
+                <small class="photo-text">Sin foto seleccionada</small>
+                <div class="photo-actions">
+                  <button class="photo-action-button"
+                          type="button"
+                          data-photo-action="camera"
+                          data-capture="user"
+                          aria-label="Tomar selfie">Tomar foto</button>
+                  <button class="photo-action-button photo-action-file"
+                          type="button"
+                          data-photo-action="file"
+                          aria-label="Elegir archivo para la selfie">Elegir archivo</button>
+                </div>
+              </div>
             </div>
 
             <div class="count-banner"
