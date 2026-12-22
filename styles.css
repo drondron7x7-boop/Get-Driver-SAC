@@ -45,14 +45,10 @@ h1,h2,.year-big{font-family:"Gilroy Web","Arial Black",Arial,sans-serif}
 .mascot-pose{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;transform:translate(var(--mascot-x,0px),var(--mascot-y,0px)) scale(var(--mascot-scale,1)) rotate(var(--mascot-rotate,0deg));transform-origin:center bottom}
 .mascot-image{display:none;flex:0 0 auto;width:auto;height:min(100%,440px);max-width:none;max-height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 14px rgba(0,0,0,.23))}
 .mascot-pose.has-image .mascot-image{display:block}
-.mascot-pose.has-image .mascot-placeholder{display:none}
+.mascot-pose:not(.has-image) .mascot-halo,.mascot-pose:not(.has-image) .character-shadow{visibility:hidden}
 .mascot-halo{position:absolute;z-index:-1;left:3%;bottom:0;width:94%;height:74%;border-radius:50%;background:radial-gradient(circle,rgba(255,222,0,.22),rgba(255,222,0,.04) 60%,transparent 73%);animation:halo 3.8s ease-in-out infinite}
 @keyframes halo{50%{opacity:.55;transform:scale(1.1)}}
 .character-shadow{position:absolute;left:15%;bottom:-3px;width:70%;height:14px;border-radius:50%;background:rgba(0,0,0,.22);filter:blur(10px)}
-.mascot-placeholder{display:flex;flex:0 0 100%;flex-direction:column;align-items:center;justify-content:center;gap:15px;width:100%;height:95%;background:linear-gradient(145deg,#1645AF,#0E1F3D);border:2px dashed rgba(255,255,255,.3);border-radius:46%}
-.mascot-placeholder>span{position:relative;display:grid;place-items:center;width:93px;height:92px;border-radius:47%;background:var(--yellow);color:var(--navy);font-size:1.15rem;font-weight:900}
-.mascot-placeholder b{position:absolute;bottom:8px;left:39px;font-size:1.8rem}
-.mascot-placeholder small{font-size:.72rem;font-weight:900}
 .scene[data-pose="medium"]{--mascot-scale:1.04}
 .scene[data-pose="natural"]{--mascot-scale:1.02;--mascot-x:7px}
 .scene[data-pose="lean"]{--mascot-scale:1.06;--mascot-x:-5px;--mascot-rotate:-2deg}
@@ -210,6 +206,12 @@ h1 em,h2 em{color:var(--yellow);font-style:normal}
 .attach-photo.uploaded .photo-check{opacity:1;transform:scale(1)}
 .photo-text{margin-top:4px!important;color:var(--blue)!important;font-size:.79rem!important;font-weight:800}
 .attach-photo.uploaded .photo-text{color:#13894E!important}
+.photo-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;margin-top:4px}
+.photo-action-button{min-width:0;min-height:38px;padding:6px 5px;border:0;border-radius:9px;background:var(--blue);color:white;font:inherit;font-size:.76rem;font-weight:800;line-height:1.1;cursor:pointer}
+.photo-action-button:hover{background:#1645B0}
+.photo-action-button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.photo-action-file{background:#EAF0FC;color:var(--blue)}
+.photo-action-file:hover{background:#DCE7FA}
 .count-banner{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 16px;border:1px solid rgba(255,222,0,.31);border-radius:14px;background:rgba(255,255,255,.1);font-size:1.04rem}
 .count-banner svg{flex:0 0 32px;width:32px;height:32px;stroke:var(--yellow)}
 .scene-status .scene-content{width:100%}
@@ -343,7 +345,6 @@ h1,h2{font-size:clamp(2.1rem,4.3vw,3.65rem)}
 .guide .mascot-pose{transform:none!important;inset:0;width:100%;height:100%}
 .guide .mascot-image{display:none;flex:0 1 auto;width:100%;max-width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center bottom}
 .guide .mascot-pose.has-image .mascot-image{display:block}
-.guide .mascot-placeholder{flex:1 1 auto;width:100%;height:100%}
 .guide .character-entrance.is-entered,.scene[data-side="right"] .guide .character-entrance.is-entered{animation:alex-mobile-enter .75s cubic-bezier(.17,.87,.26,1) both}
 .scene-content h1,.scene-content h2{font-size:clamp(2rem,7vw,2.9rem);line-height:1.09}
 .eyebrow{margin-bottom:10px;font-size:.76rem}
@@ -632,5 +633,18 @@ h1,h2{font-size:clamp(2.1rem,4.3vw,3.65rem)}
     height:100%;
     max-height:100%;
     object-fit:contain;
+  }
+}
+
+@media(max-width:680px){
+  .scene:has(#t4) .guide .mascot-image,
+  .scene:has(#t5) .guide .mascot-image{
+    max-height:80%;
+  }
+
+  .photo-action-button{
+    min-height:40px;
+    padding:5px 3px;
+    font-size:.68rem;
   }
 }
